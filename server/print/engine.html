@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>E-Paper layout engine</title></head>
+<body>
+<script type="module">
+  import { FONT_CSS_FILES, ensureFonts } from '/shared/fonts.js';
+  import { createMeasurer } from '/shared/textLayout.js';
+  import { generateLayout } from '/shared/layoutEngine.js';
+  await Promise.all(FONT_CSS_FILES.map((f) => new Promise((r) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `/fonts/${f}`; l.onload = r; l.onerror = r; document.head.appendChild(l);
+  })));
+  await ensureFonts(document);
+  const measurer = createMeasurer(document.createElement('canvas').getContext('2d'));
+  window.runEngine = (input) => generateLayout({ ...input, measurer });
+  window.__ENGINE_READY = true;
+</script>
+</body>
+</html>
